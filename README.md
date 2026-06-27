@@ -9,6 +9,12 @@ lightweight/edge options, and rates each one on the dimensions that matter when 
 have to ship: parameters, context window, speed, latency, accuracy, limitations, license,
 free run path, and how it fits into different tech stacks.
 
+## 🔗 Live demo
+
+**▶️ [Open the live demo](https://voice-to-text-modals-comparison-muhammad-waqar-dev.workers.dev/)** — hosted on Cloudflare Workers, nothing to install.
+
+[![App screenshot — Voice to Text STT models comparison](app.png)](https://voice-to-text-modals-comparison-muhammad-waqar-dev.workers.dev/)
+
 > ⚠️ **For educational purposes only.** Data is current as of **June 2026** and gathered from
 > public model cards, papers, and leaderboards. This is the fastest-moving area in AI — specs,
 > quotas, and rankings drift weekly. Re-verify against official sources before committing.
@@ -21,6 +27,7 @@ free run path, and how it fits into different tech stacks.
 | --- | --- |
 | [`models-comparison.html`](models-comparison.html) | The interactive comparison page — open it in any browser. |
 | [`styles.css`](styles.css) | All page styling (linked by the HTML). |
+| [`app.png`](app.png) | Screenshot of the page (used in this README). |
 | `README.md` | This file. |
 
 The page has **no build step, no dependencies, and no network calls** — the JavaScript is inline
