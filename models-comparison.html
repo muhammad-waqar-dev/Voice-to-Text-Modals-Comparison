@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Free Voice to Text — Open-Source STT Models (No Credit Card) 2025-2026 </title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <a class="made-by" href="https://www.linkedin.com/in/muhammad-waqar-dev/" target="_blank" rel="noopener noreferrer" title="Connect on LinkedIn">
+    Made with <span class="heart">❤</span> by Muhammad Waqar
+  </a>
+  <h1>🎙️ Voice to Text — Free & Open-Source STT Models (No Credit Card) 2025-2026</h1>
+  <div class="sub">
+    Curated catalog of <b>free</b>, <b>open-source / open-weights</b> voice-to-text (ASR) models that can be run with
+    <b>no credit card</b> — either self-hosted (your CPU/GPU) or via a free no-card host (Hugging Face, Groq).
+    Includes the latest 2025–2026 frontier audio models (VibeVoice-ASR, Qwen3-ASR, Voxtral, Kimi-Audio, GLM-4-Voice).
+    Columns: <b>parameters, window size, speed, response rate (latency), accuracy, limitations, license, free run path, stack compatibility</b>.
+  </div>
+  <div class="legend">
+    <span><span class="star">★</span> = top pick for this project</span>
+    <span class="cn">CN</span><span> = strong Chinese</span>
+    <span class="jp">JP</span><span> = strong Japanese</span>
+    <span><span class="yes">✔</span> open / no card</span>
+    <span>Window = max audio per pass</span>
+    <span>RTFx = ×faster-than-realtime</span>
+    <span>TTFT = time-to-first-token</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="disclaimer">
+    ⚠️ <b>Data current as of June 2026</b>, gathered from public model cards, papers & leaderboards (see footer).
+    This is the fastest-moving area in AI — params/quotas/ranks drift weekly. Re-verify before committing. All models below are
+    open-source/open-weights and run <b>free with no credit card</b> when self-hosted.
+  </div>
+
+  <div class="controls">
+    <input id="search" type="text" placeholder="🔎 Filter models, languages, features…" oninput="applyFilters()" />
+    <span class="chip active" data-cat="all" onclick="setCat(this)">All</span>
+    <span class="chip" data-cat="frontier" onclick="setCat(this)">🆕 Frontier 2025–26</span>
+    <span class="chip" data-cat="multi" onclick="setCat(this)">🌍 Multilingual</span>
+    <span class="chip" data-cat="edge" onclick="setCat(this)">📱 Lightweight / Edge</span>
+    <span class="chip" data-cat="cjk" onclick="setCat(this)">🇨🇳🇯🇵 CN / JP</span>
+    <span class="chip" data-cat="host" onclick="setCat(this)">☁️ Free hosted (no card)</span>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="tablewrap">
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Type</th>
+          <th>Params / Size</th>
+          <th>Languages (CN/JP)</th>
+          <th>Window size</th>
+          <th>Speed</th>
+          <th>Response rate / latency</th>
+          <th>Accuracy</th>
+          <th>Key limitations</th>
+          <th>License</th>
+          <th>Free run path (no card)</th>
+          <th>Stack fit (A: Py·Flutter / B: Java·RN / Web)</th>
+        </tr>
+      </thead>
+      <tbody>
+
+      <!-- ===================== FRONTIER 2025–2026 ===================== -->
+      <tr data-cat="frontier multi cjk">
+        <td class="model"><div class="mname">VibeVoice-ASR <span class="star">★</span></div>
+            <div class="mmeta">Microsoft · Jan 2026</div>
+            <span class="tag t-frontier">frontier</span><span class="tag t-multi">long-form</span></td>
+        <td>ASR (long-form, structured)</td>
+        <td>~1.5B class<div class="note">7.5 Hz tokenizer</div></td>
+        <td>50+ langs<br><span class="cn">CN</span> <span class="jp">JP</span></td>
+        <td><b>Up to 60 min single-pass</b> 🏆<div class="note">no chunking needed</div></td>
+        <td>Efficient (low frame-rate)</td>
+        <td>Batch long-form (not sub-second live)</td>
+        <td>High; outputs Who+When+What (speaker + timestamps)</td>
+        <td>New/early tooling; GPU for speed; long-form batch focus</td>
+        <td>Open (MIT)</td>
+        <td>Self-host; HF Transformers (since Mar 2026); HF Spaces</td>
+        <td>🐍 A: native · ☕ B: via API/Py-sidecar · 🌐 Web: via backend</td>
+      </tr>
+
+      <tr data-cat="frontier multi cjk edge">
+        <td class="model"><div class="mname">Qwen3-ASR <span class="star">★</span></div>
+            <div class="mmeta">Alibaba Qwen · Jan 2026</div>
+            <span class="tag t-frontier">frontier</span><span class="tag t-cjk">CN dialects</span><span class="tag t-edge">streaming</span></td>
+        <td>ASR + ForcedAligner</td>
+        <td><b>1.7B</b> &amp; <b>0.6B</b><div class="note">1.7B = Qwen3-1.7B + 300M AuT enc</div></td>
+        <td><b>52 langs + 22 Chinese dialects</b><br><span class="cn">CN★</span> <span class="jp">JP</span></td>
+        <td>Dynamic 1–8 s window<div class="note">streaming + offline long</div></td>
+        <td>🚀 0.6B ≈ 2000 s audio / 1 s (concurrency 128)</td>
+        <td><b>TTFT ≈ 92 ms</b> (excellent live)</td>
+        <td>High multilingual; LID + timestamps</td>
+        <td>Best speed needs GPU; newer ecosystem</td>
+        <td>Open source (Apache-2.0)</td>
+        <td>Self-host; HF; ModelScope</td>
+        <td>🐍 A: native · ☕ B: API/sidecar · 📱 0.6B edge-capable · 🌐 ONNX possible</td>
+      </tr>
+
+      <tr data-cat="frontier multi">
+        <td class="model"><div class="mname">Voxtral (Mini / Small / Realtime) <span class="star">★</span></div>
+            <div class="mmeta">Mistral AI · Jul 2025 → Transcribe&nbsp;2 Feb 2026</div>
+            <span class="tag t-frontier">frontier</span><span class="tag t-multi">most accurate open</span></td>
+        <td>ASR + translate + QA + summarize</td>
+        <td>Mini <b>~3B</b> (Ministral 3B)<br>Small <b>24B</b> (Mistral Small 3.1)</td>
+        <td>Many; Transcribe V2 = 13 langs w/ diarization<br><span class="cn">CN</span> <span class="jp">JP</span> (less CN-tuned)</td>
+        <td>Long-form context</td>
+        <td>Fast; Mini = edge-friendly</td>
+        <td><b>Realtime: sub-200 ms</b> live; word timestamps</td>
+        <td>🏆 Voxtral Small = most accurate open-weights (AA-WER 2.9%)</td>
+        <td>Small (24B) heavy; CN/JP not its focus</td>
+        <td>Open weights (Apache-2.0)</td>
+        <td>Self-host; HF; <code>voxtral.c</code> (pure C, no Python)</td>
+        <td>🐍 A: native · ☕ B: C/JNI or API · 📱 Mini/C edge · 🌐 via backend</td>
+      </tr>
+
+      <tr data-cat="frontier multi cjk">
+        <td class="model"><div class="mname">Kimi-Audio-7B-Instruct</div>
+            <div class="mmeta">Moonshot AI · Apr 2025</div>
+            <span class="tag t-frontier">frontier</span><span class="tag t-cjk">CN strong</span></td>
+        <td>Audio foundation (ASR+AQA+TTS+dialogue)</td>
+        <td><b>7B</b><div class="note">Qwen2.5-7B + Whisper enc</div></td>
+        <td>Multilingual; <span class="cn">CN★</span> <span class="jp">JP</span></td>
+        <td>Standard (chunked)</td>
+        <td>Moderate (7B → GPU)</td>
+        <td>Conversational; not sub-second</td>
+        <td>Leading open-source ASR benchmarks (13M hrs trained)</td>
+        <td>Heavy (7B GPU); broad model, not edge</td>
+        <td>Open weights + training code</td>
+        <td>Self-host; HF</td>
+        <td>🐍 A: native · ☕ B: API/sidecar · 📱 no (too heavy)</td>
+      </tr>
+
+      <tr data-cat="frontier cjk">
+        <td class="model"><div class="mname">GLM-4-Voice-9B</div>
+            <div class="mmeta">Zhipu AI (z.ai) · Oct 2024</div>
+            <span class="tag t-frontier">frontier</span><span class="tag t-cjk">CN+EN</span></td>
+        <td>End-to-end speech LLM (voice chat) — ASR-capable</td>
+        <td><b>9B</b><div class="note">12.5 Hz tokenizer (from Whisper)</div></td>
+        <td><span class="cn">CN★</span> + EN only</td>
+        <td>Conversational</td>
+        <td>Moderate (9B GPU); streaming decoder</td>
+        <td>Low-latency dialogue (starts at ~10 tokens)</td>
+        <td>Good (chatbot-oriented, not pure transcription)</td>
+        <td>Speech-dialogue focus, not best for plain transcripts; CN+EN only</td>
+        <td>Code Apache-2.0; weights = GLM Model License (free)</td>
+        <td>Self-host; HF</td>
+        <td>🐍 A: native · ☕ B: API · 📱 no</td>
+      </tr>
+
+      <tr data-cat="frontier multi cjk">
+        <td class="model"><div class="mname">Qwen3-Omni-30B-A3B</div>
+            <div class="mmeta">Alibaba Qwen · 2026</div>
+            <span class="tag t-frontier">frontier</span><span class="tag t-multi">omni-modal</span></td>
+        <td>Omni LLM (text+audio+image+video, real-time speech)</td>
+        <td><b>30B MoE</b> (~3B active)</td>
+        <td>Multilingual; <span class="cn">CN★</span> <span class="jp">JP</span></td>
+        <td>Long multimodal context</td>
+        <td>Real-time speech generation</td>
+        <td>Real-time capable (high-end GPU)</td>
+        <td>Very high (frontier omni)</td>
+        <td>Overkill for pure STT; needs strong GPU/VRAM</td>
+        <td>Open source (Apache-2.0)</td>
+        <td>Self-host; HF</td>
+        <td>🐍 A: native · ☕ B: API · 📱 no</td>
+      </tr>
+
+      <!-- ===================== ESTABLISHED MULTILINGUAL ===================== -->
+      <tr data-cat="multi cjk edge host">
+        <td class="model"><div class="mname">Whisper (tiny→large-v3 / turbo) <span class="star">★</span></div>
+            <div class="mmeta">OpenAI · 2022–2024</div>
+            <span class="tag t-multi">99+ langs</span><span class="tag t-host">free on Groq/HF</span></td>
+        <td>ASR + translate</td>
+        <td>39M / 74M / 244M / 769M / 1.55B; turbo 809M</td>
+        <td><b>99+</b>; <span class="cn">CN</span> <span class="jp">JP</span> (very good)</td>
+        <td><b>30 s</b> sliding (chunk longer)</td>
+        <td>tiny ≈10× large; turbo ≈8× large-v3</td>
+        <td>Batch (live via WhisperX/streaming wrappers)</td>
+        <td>High (large-v3 best multilingual)</td>
+        <td>30 s window → chunking; hallucinates on silence (use VAD)</td>
+        <td>Open (MIT)</td>
+        <td>Self-host (<code>faster-whisper</code>/<code>whisper.cpp</code>); <b>Groq free</b>; HF</td>
+        <td>🐍 A: native · ☕ B: Groq API / whisper.cpp-JNI · 📱 ggml on-device · 🌐 transformers.js/WASM</td>
+      </tr>
+
+      <tr data-cat="multi">
+        <td class="model"><div class="mname">NVIDIA Canary-Qwen 2.5B</div>
+            <div class="mmeta">NVIDIA · 2025</div><span class="tag t-multi">top EN accuracy</span></td>
+        <td>ASR (LLM decoder)</td>
+        <td>2.5B</td>
+        <td>English (Canary-1B: EN/DE/ES/FR + translate)</td>
+        <td>~40 s</td>
+        <td>Slower (LLM decoder)</td>
+        <td>Batch</td>
+        <td>🏆 ~5.63% WER (near top Open ASR Leaderboard)</td>
+        <td>English-centric; heavy; NeMo toolkit</td>
+        <td>Open (NVIDIA OpenModel / CC-BY)</td>
+        <td>Self-host (NeMo); HF</td>
+        <td>🐍 A: native · ☕ B: API/sidecar · 📱 no</td>
+      </tr>
+
+      <tr data-cat="multi edge">
+        <td class="model"><div class="mname">NVIDIA Parakeet TDT 0.6B v2</div>
+            <div class="mmeta">NVIDIA · 2024–25</div><span class="tag t-edge">fastest</span></td>
+        <td>ASR (streaming-capable)</td>
+        <td>0.6B / 1.1B</td>
+        <td>English (some multiling variants)</td>
+        <td>Streaming-capable</td>
+        <td>🚀 RTFx &gt; 2000 (≈6.5× Canary)</td>
+        <td>Real-time</td>
+        <td>High (EN); 10th on Open ASR Leaderboard</td>
+        <td>Mostly English; needs NeMo/GPU</td>
+        <td>Open (CC-BY)</td>
+        <td>Self-host (NeMo); HF</td>
+        <td>🐍 A: native · ☕ B: sidecar · 📱 limited</td>
+      </tr>
+
+      <tr data-cat="multi">
+        <td class="model"><div class="mname">IBM Granite Speech 4.1 2B / 3.3 8B</div>
+            <div class="mmeta">IBM · 2025</div><span class="tag t-multi">SOTA accuracy</span></td>
+        <td>ASR</td>
+        <td>2B / 8B</td>
+        <td>English-focused (+ some)</td>
+        <td>Standard</td>
+        <td>Slower (8B)</td>
+        <td>Batch</td>
+        <td>🏆 <b>5.33% WER</b> (4.1 2B = best open on Open ASR Leaderboard)</td>
+        <td>English-centric; heavy</td>
+        <td>Open (Apache-2.0)</td>
+        <td>Self-host; HF</td>
+        <td>🐍 A: native · ☕ B: sidecar · 📱 no</td>
+      </tr>
+
+      <tr data-cat="multi cjk">
+        <td class="model"><div class="mname">Meta MMS</div>
+            <div class="mmeta">Meta · 2023</div><span class="tag t-multi">1000+ langs</span></td>
+        <td>ASR (massively multilingual)</td>
+        <td>~1B</td>
+        <td><b>1,000+ languages</b>; <span class="cn">CN</span> <span class="jp">JP</span></td>
+        <td>Standard</td>
+        <td>Medium</td>
+        <td>Batch</td>
+        <td>Good (esp. rare/low-resource langs)</td>
+        <td>Setup complexity; per-lang adapters</td>
+        <td>Open (CC-BY-NC for some / mixed)</td>
+        <td>Self-host; HF</td>
+        <td>🐍 A: native · ☕ B: sidecar · 📱 no</td>
+      </tr>
+
+      <tr data-cat="multi cjk">
+        <td class="model"><div class="mname">Meta SeamlessM4T v2</div>
+            <div class="mmeta">Meta · 2023–24</div><span class="tag t-multi">ASR+translate</span></td>
+        <td>ASR + speech↔text translation</td>
+        <td>2.3B</td>
+        <td>~100; <span class="cn">CN</span> <span class="jp">JP</span></td>
+        <td>Standard</td>
+        <td>Medium</td>
+        <td>Batch</td>
+        <td>Good; strong for translation</td>
+        <td>Large; GPU recommended; license restrictions</td>
+        <td>Open (CC-BY-NC — non-commercial)</td>
+        <td>Self-host; HF</td>
+        <td>🐍 A: native · ☕ B: sidecar · 📱 no</td>
+      </tr>
+
+      <tr data-cat="multi">
+        <td class="model"><div class="mname">Wav2Vec 2.0 / HuBERT</div>
+            <div class="mmeta">Meta · 2020–21</div><span class="tag t-multi">fine-tunable</span></td>
+        <td>ASR (self-supervised)</td>
+        <td>95M – 1B</td>
+        <td>EN + any (fine-tune per lang)</td>
+        <td>Standard</td>
+        <td>Fast</td>
+        <td>Batch / streaming variants</td>
+        <td>Good when fine-tuned</td>
+        <td>No punctuation/casing by default; needs fine-tuning</td>
+        <td>Open (MIT / Apache)</td>
+        <td>Self-host; HF</td>
+        <td>🐍 A: native · ☕ B: sidecar · 🌐 transformers.js</td>
+      </tr>
+
+      <!-- ===================== LIGHTWEIGHT / EDGE / OFFLINE ===================== -->
+      <tr data-cat="edge multi cjk">
+        <td class="model"><div class="mname">Vosk <span class="star">★</span></div>
+            <div class="mmeta">Alpha Cephei</div><span class="tag t-edge">on-device</span></td>
+        <td>ASR (streaming, offline)</td>
+        <td><b>~50 MB</b> small → 1.8 GB big</td>
+        <td>20+; EN, <span class="cn">CN</span>, RU, ES, <span class="jp">JP</span>…</td>
+        <td>Streaming (zero-latency)</td>
+        <td>Real-time on CPU/phone</td>
+        <td><b>Live partials</b>, fully offline</td>
+        <td>Small = medium; big = good</td>
+        <td>Per-language model; small models less accurate</td>
+        <td>Open (Apache-2.0)</td>
+        <td>Self-host / fully on-device (no server)</td>
+        <td>🐍 A: native · ☕ <b>B: native Java API</b> · 📱 <b>Android+iOS SDK</b> · 🌐 WASM</td>
+      </tr>
+
+      <tr data-cat="edge multi cjk">
+        <td class="model"><div class="mname">Moonshine (v2, 2026) <span class="star">★</span></div>
+            <div class="mmeta">Moonshine AI · 2024→2026</div><span class="tag t-edge">edge real-time</span></td>
+        <td>ASR (streaming, edge)</td>
+        <td>Tiny / Base (small)</td>
+        <td>EN, ES, Mandarin <span class="cn">CN</span>, <span class="jp">JP</span>, KO, VI, UK, AR</td>
+        <td>Streaming</td>
+        <td>🚀 Beats Whisper tiny/base; 5× faster on edge</td>
+        <td><b>&lt; 200 ms latency</b></td>
+        <td>High for its size</td>
+        <td>Fewer languages than Whisper</td>
+        <td>Open (MIT)</td>
+        <td>Self-host / on-device (runs on MCU→phone→server)</td>
+        <td>🐍 A: native · ☕ B: C/bindings · 📱 <b>RN+Flutter on-device</b> · 🌐 WASM</td>
+      </tr>
+
+      <tr data-cat="edge">
+        <td class="model"><div class="mname">Silero STT</div>
+            <div class="mmeta">Silero</div><span class="tag t-edge">lightweight</span></td>
+        <td>ASR (streaming)</td>
+        <td>Small</td>
+        <td>EN, DE, ES, others</td>
+        <td>Streaming</td>
+        <td>Fast on CPU</td>
+        <td>Live</td>
+        <td>Medium</td>
+        <td>Fewer languages/updates</td>
+        <td>Open (CC-BY-NC / mixed)</td>
+        <td>Self-host / on-device</td>
+        <td>🐍 A: native · 📱 mobile · 🌐 ONNX</td>
+      </tr>
+
+      <!-- ===================== CN / JP SPECIALISTS ===================== -->
+      <tr data-cat="cjk multi edge">
+        <td class="model"><div class="mname">SenseVoice (Small) <span class="star">★</span></div>
+            <div class="mmeta">Alibaba FunAudioLLM</div><span class="tag t-cjk">CN+JP fast</span></td>
+        <td>ASR + emotion + audio-event (non-autoregressive)</td>
+        <td>Small</td>
+        <td><span class="cn">CN★</span> Cantonese EN <span class="jp">JP</span> KO (50+)</td>
+        <td>Utterance-level (≤~30 s best)</td>
+        <td>🚀 <b>~15× faster than Whisper-large</b></td>
+        <td>Low latency (batch + real-time)</td>
+        <td>Excellent CN, strong JP</td>
+        <td>Best on short clips; via FunASR</td>
+        <td>Open source</td>
+        <td>Self-host; HF; ModelScope</td>
+        <td>🐍 A: native · ☕ B: sidecar · 🌐 ONNX</td>
+      </tr>
+
+      <tr data-cat="cjk">
+        <td class="model"><div class="mname">Paraformer</div>
+            <div class="mmeta">Alibaba DAMO (FunASR)</div><span class="tag t-cjk">Mandarin</span></td>
+        <td>ASR (non-autoregressive)</td>
+        <td>Medium</td>
+        <td><span class="cn">CN★ Mandarin</span> (EN variants)</td>
+        <td>Utterance / streaming</td>
+        <td>🚀 Fast (parallel decode)</td>
+        <td>Streaming + batch</td>
+        <td>🏆 Excellent Mandarin (60k hrs)</td>
+        <td>Mandarin-first; via FunASR toolkit</td>
+        <td>Open source</td>
+        <td>Self-host; ModelScope; HF</td>
+        <td>🐍 A: native · ☕ B: sidecar · 🌐 ONNX</td>
+      </tr>
+
+      <tr data-cat="cjk multi">
+        <td class="model"><div class="mname">FunASR (toolkit)</div>
+            <div class="mmeta">Alibaba DAMO</div><span class="tag t-cjk">pipeline</span></td>
+        <td>Framework: ASR + VAD + punctuation + diarization</td>
+        <td>—</td>
+        <td>CN / EN (hosts SenseVoice, Paraformer…)</td>
+        <td>Streaming + batch</td>
+        <td>Fast</td>
+        <td>Streaming</td>
+        <td>Excellent (CN)</td>
+        <td>It's a toolkit — pick a model inside</td>
+        <td>Open source</td>
+        <td>Self-host</td>
+        <td>🐍 A: native · ☕ B: sidecar</td>
+      </tr>
+
+      <tr data-cat="cjk">
+        <td class="model"><div class="mname">Kotoba-Whisper (v2 / bilingual) <span class="star">★</span></div>
+            <div class="mmeta">Kotoba-tech</div><span class="tag t-cjk">JP best</span></td>
+        <td>ASR (distilled Whisper large-v3)</td>
+        <td>distilled (~small)</td>
+        <td><span class="jp">JP★</span> + EN</td>
+        <td>30 s</td>
+        <td>~6× faster than large-v3</td>
+        <td>Batch</td>
+        <td>🏆 Excellent Japanese</td>
+        <td>JP/EN focus only</td>
+        <td>Open (MIT-style)</td>
+        <td>Self-host; HF</td>
+        <td>🐍 A: native · ☕ B: sidecar · 📱 ggml possible</td>
+      </tr>
+
+      <tr data-cat="cjk">
+        <td class="model"><div class="mname">ReazonSpeech</div>
+            <div class="mmeta">Reazon Human Interaction Lab</div><span class="tag t-cjk">JP</span></td>
+        <td>ASR (JP; JP→EN translate)</td>
+        <td>Medium</td>
+        <td><span class="jp">JP★</span></td>
+        <td>Standard</td>
+        <td>Fast</td>
+        <td>Batch</td>
+        <td>Excellent Japanese</td>
+        <td>Japanese-centric</td>
+        <td>Open source</td>
+        <td>Self-host; HF</td>
+        <td>🐍 A: native · ☕ B: sidecar</td>
+      </tr>
+
+      <!-- ===================== FREE HOSTED (NO CARD) ACCESS ===================== -->
+      <tr data-cat="host multi cjk">
+        <td class="model"><div class="mname">Groq — Whisper large-v3 / turbo <span class="star">★</span></div>
+            <div class="mmeta">Groq (hosted OSS model)</div><span class="tag t-host">no card to start</span></td>
+        <td>Hosted ASR API (runs OSS Whisper)</td>
+        <td>n/a (you call API)</td>
+        <td>99+; <span class="cn">CN</span> <span class="jp">JP</span></td>
+        <td>File-based</td>
+        <td>🚀 Very fast (LPU)</td>
+        <td>Free: ~2000 req/day, 7200 audio-sec/hr</td>
+        <td>High (Whisper large-v3)</td>
+        <td>Batch only; ~25 MB file cap; per-day quota</td>
+        <td>Model = MIT; service free tier</td>
+        <td><b>✔ Free API, no credit card to start</b></td>
+        <td>🐍 A: HTTP · ☕ <b>B: HTTP (ideal — no AI libs)</b> · 🌐 via backend</td>
+      </tr>
+
+      <tr data-cat="host multi cjk">
+        <td class="model"><div class="mname">Hugging Face Inference (Serverless)</div>
+            <div class="mmeta">Hugging Face</div><span class="tag t-host">no card</span></td>
+        <td>Hosted endpoints for OSS models (Whisper, etc.)</td>
+        <td>model-dependent</td>
+        <td>model-dependent</td>
+        <td>model-dependent</td>
+        <td>Cold starts; variable</td>
+        <td>Small free monthly credits / rate-limited</td>
+        <td>model-dependent</td>
+        <td>Tight free limits; cold-start latency</td>
+        <td>varies by model</td>
+        <td><b>✔ Free tier, no card to start</b></td>
+        <td>🐍 A: HTTP · ☕ B: HTTP · 🌐 via backend</td>
+      </tr>
+
+      <tr data-cat="host multi edge">
+        <td class="model"><div class="mname">Web Speech API</div>
+            <div class="mmeta">Browser (Chrome/Edge)</div><span class="tag t-host">zero setup</span></td>
+        <td>Browser-native ASR (not OSS, but free)</td>
+        <td>n/a</td>
+        <td>many (Chrome→Google)</td>
+        <td>Streaming</td>
+        <td>Real-time</td>
+        <td><b>Live partials</b>, no key</td>
+        <td>Medium-good (varies)</td>
+        <td>Chrome sends audio to Google; inconsistent across browsers; not for private audio</td>
+        <td>Browser API (not open-source)</td>
+        <td><b>✔ Free, no key, no card</b></td>
+        <td>🌐 <b>Web only</b> (great Phase-0 demo); 📱 limited</td>
+      </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How to read "Stack fit"</h2>
+  <div class="cards">
+    <div class="card"><h3>🐍 Option A — Python backend (+ Flutter)</h3>
+      <p>Every model here runs <b>natively in Python</b> (Hugging Face <code>transformers</code> or the model's own repo). This is the smoothest path for self-hosting. Flutter calls your Python API over HTTPS.</p></div>
+    <div class="card"><h3>☕ Option B — Java backend (+ React Native)</h3>
+      <p>Java has weak native AI libs. Three integration paths: <b>(1)</b> call a free hosted API like Groq over HTTP (easiest), <b>(2)</b> run a tiny <b>Python ASR microservice</b> beside Spring Boot, or <b>(3)</b> use native bindings — <b>Vosk has a Java API</b>; <code>whisper.cpp</code>/<code>voxtral.c</code> via JNI.</p></div>
+    <div class="card"><h3>🌐 React Web</h3>
+      <p>Web never runs heavy models directly — it records audio and calls the backend. Exceptions that run <b>in-browser</b>: Web Speech API, and small models via <code>transformers.js</code>/ONNX/WASM (Whisper-tiny, Moonshine, Vosk-WASM).</p></div>
+    <div class="card"><h3>📱 On-device mobile (offline)</h3>
+      <p>For true offline mobile, use <b>Vosk</b> (Android+iOS SDK), <b>Moonshine</b> (RN/Flutter), or <code>whisper.cpp</code> ggml. Larger models (7B+) cannot run on phones — call the backend instead.</p></div>
+  </div>
+
+  <h2>Recommended picks for Models</h2>
+  <div class="cards">
+    <div class="card"><h3>MVP (free, no card)</h3><p><b>Groq Whisper large-v3</b> — fast, generous free tier, 99+ langs incl. CN/JP, just an HTTP call (equal for Python or Java).</p></div>
+    <div class="card"><h3>Self-host fallback / privacy</h3><p><b>faster-whisper</b> (large-v3-turbo on GPU, INT8 small on CPU) — no quota, free forever.</p></div>
+    <div class="card"><h3>Best new multilingual + CN/JP</h3><p><b>Qwen3-ASR</b> (52 langs + 22 CN dialects, ~92 ms TTFT) or <b>VibeVoice-ASR</b> (60-min single-pass + diarization).</p></div>
+    <div class="card"><h3>CN / JP specialists</h3><p><b>SenseVoice</b> (CN+JP, 15× faster) · <b>Paraformer</b> (Mandarin) · <b>Kotoba-Whisper</b> (JP).</p></div>
+    <div class="card"><h3>Offline mobile</h3><p><b>Vosk</b> (~50 MB, Java+Android+iOS) or <b>Moonshine</b> (&lt;200 ms edge).</p></div>
+    <div class="card"><h3>Most accurate open-weights</h3><p><b>Voxtral Small</b> (2.9% AA-WER) · <b>IBM Granite 4.1 2B</b> (5.33% WER) · <b>Canary-Qwen 2.5B</b> (5.63%).</p></div>
+  </div>
+</div>
+
+<footer>
+  <div class="edu-badge">🎓 For educational purposes only</div>
+  <b>Sources (June 2026):</b>
+  <a href="https://github.com/microsoft/VibeVoice">VibeVoice</a> ·
+  <a href="https://huggingface.co/microsoft/VibeVoice-ASR">VibeVoice-ASR</a> ·
+  <a href="https://github.com/QwenLM/Qwen3-ASR">Qwen3-ASR</a> ·
+  <a href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B">Qwen3-ASR-1.7B</a> ·
+  <a href="https://mistral.ai/news/voxtral-transcribe-2/">Voxtral</a> ·
+  <a href="https://github.com/MoonshotAI/Kimi-Audio">Kimi-Audio</a> ·
+  <a href="https://github.com/zai-org/GLM-4-Voice">GLM-4-Voice</a> ·
+  <a href="https://github.com/QwenLM/Qwen3-Omni">Qwen3-Omni</a> ·
+  <a href="https://github.com/openai/whisper">Whisper</a> ·
+  <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Open ASR Leaderboard</a> ·
+  <a href="https://alphacephei.com/vosk/">Vosk</a> ·
+  <a href="https://github.com/moonshine-ai/moonshine">Moonshine</a> ·
+  <a href="https://github.com/FunAudioLLM/SenseVoice">SenseVoice</a> ·
+  <a href="https://huggingface.co/kotoba-tech/kotoba-whisper-bilingual-v1.0">Kotoba-Whisper</a> ·
+  <a href="https://console.groq.com/docs/rate-limits">Groq limits</a>
+
+  <div class="footer-sections">
+    <div>
+      <h4>🔒 Privacy</h4>
+      <p>This page is a fully static, client-side document. It collects no personal data, sets no cookies,
+         loads no analytics or trackers, and sends nothing to any server — everything runs locally in your
+         browser. Note: some <i>services</i> listed in the table (e.g. Groq, Hugging Face, and the browser
+         Web Speech API) process audio on their own servers under their own privacy policies. Review those
+         policies before sending any sensitive or personal audio.</p>
+    </div>
+    <div>
+      <h4>🎓 Educational use only</h4>
+      <p>This comparison is compiled for educational and informational purposes only. Model parameters,
+         quotas, benchmarks, and licenses change frequently and may be inaccurate or out of date — always
+         verify against each project's official source before any production or commercial use. Provided
+         "as is" without warranty of any kind. Respect each model's individual license terms.</p>
+    </div>
+  </div>
+
+  <div class="credit">
+    Created by <code>Muhammad Waqar</code> ·
+    <a href="https://www.linkedin.com/in/muhammad-waqar-dev/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  let activeCat = "all";
+  function setCat(el){
+    document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+    el.classList.add("active");
+    activeCat = el.dataset.cat;
+    applyFilters();
+  }
+  function applyFilters(){
+    const q = document.getElementById("search").value.toLowerCase();
+    const rows = document.querySelectorAll("#tbl tbody tr");
+    let shown = 0;
+    rows.forEach(r=>{
+      const cats = (r.dataset.cat||"");
+      const matchCat = activeCat==="all" || cats.split(" ").includes(activeCat);
+      const matchText = r.textContent.toLowerCase().includes(q);
+      const show = matchCat && matchText;
+      r.style.display = show ? "" : "none";
+      if(show) shown++;
+    });
+    document.getElementById("count").textContent = shown + " models shown";
+  }
+  applyFilters();
+</script>
+</body>
+</html>
