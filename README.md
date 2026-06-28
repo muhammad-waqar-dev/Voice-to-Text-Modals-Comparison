@@ -11,7 +11,7 @@ free run path, and how it fits into different tech stacks.
 
 ## 🔗 Live demo
 
-**▶️ [Open the live demo](https://voice-to-text-modals-comparison-muhammad-waqar-dev.workers.dev/)** — hosted on Cloudflare Workers, nothing to install.
+**▶️ [Open the live demo](https://voice-to-text-modals-comparison.muhammad-waqar-dev.workers.dev/)** — hosted on Cloudflare Workers, nothing to install.
 
 [![App screenshot — Voice to Text STT models comparison](app.png)](https://voice-to-text-modals-comparison-muhammad-waqar-dev.workers.dev/)
 
